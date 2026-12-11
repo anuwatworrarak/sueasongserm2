@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ทำเนียบรุ่นออนไลน์ | เสือส่งเสริม รุ่นที่ 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Optional Passcode Lock Screen -->
+  <div id="passcodeOverlay" class="passcode-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="passcodeTitle">
+    <div class="passcode-card">
+      <div class="emblem-badge emblem-badge-lg" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#14532D" stroke="#F59E0B" stroke-width="3"/>
+          <path d="M18 22L24 14L30 20H34L40 14L46 22C49 26 50 32 48 38C46 45 39 50 32 50C25 50 18 45 16 38C14 32 15 26 18 22Z" fill="#F59E0B"/>
+          <path d="M22 28L27 30M42 28L37 30M26 38C28 41 36 41 38 38M32 33V38" stroke="#14532D" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="25" cy="32" r="2" fill="#14532D"/>
+          <circle cx="39" cy="32" r="2" fill="#14532D"/>
+        </svg>
+      </div>
+      <h2 id="passcodeTitle">ทำเนียบรุ่นเสือส่งเสริม รุ่นที่ 2</h2>
+      <p>เพื่อความเป็นส่วนตัวของสมาชิก กรุณากรอกรหัสผ่านของรุ่น</p>
+      <form id="passcodeForm" class="passcode-form">
+        <input id="passcodeInput" type="password" placeholder="กรอกรหัสผ่านรุ่น" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary">เข้าสู่ทำเนียบรุ่น</button>
+      </form>
+      <p id="passcodeError" class="passcode-error hidden">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+    </div>
+  </div>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-top-bar">
+        <span class="cohort-pill">ประจำปีงบประมาณ พ.ศ. 2570 • รุ่นที่ 2</span>
+        <div class="hero-top-actions">
+          <button id="togglePasscodePreviewBtn" class="btn btn-ghost-light btn-sm" type="button" title="ทดสอบหน้าจอล็อกรหัสผ่าน PDPA">
+            🔒 ทดสอบรหัสล็อกรุ่น
+          </button>
+          <button id="exportCsvBtn" class="btn btn-ghost-light btn-sm" type="button" title="ส่งออกรายชื่อที่กรองเป็นไฟล์ CSV">
+            📥 ส่งออก CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="emblem-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="32" r="30" fill="#0F3D28" stroke="#FBBF24" stroke-width="3"/>
+            <path d="M18 22L24 14L30 20H34L40 14L46 22C49 26 50 32 48 38C46 45 39 50 32 50C25 50 18 45 16 38C14 32 15 26 18 22Z" fill="#F59E0B"/>
+            <path d="M21 27L27 29.5M43 27L37 29.5M26 39C28.5 42 35.5 42 38 39M32 33V39" stroke="#0F3D28" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M29 19L32 23L35 19" stroke="#0F3D28" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="25.5" cy="32" r="2.2" fill="#0F3D28"/>
+            <circle cx="38.5" cy="32" r="2.2" fill="#0F3D28"/>
+          </svg>
+        </div>
+        <div class="hero-text">
+          <p class="hero-course">โครงการพัฒนาบุคลากรด้านการขับเคลื่อนภารกิจริเริ่ม และท้าทาย</p>
+          <h1>ทำเนียบรุ่นออนไลน์ <span class="highlight-gold">“เสือส่งเสริม รุ่นที่ 2”</span></h1>
+          <p class="hero-slogan">“รู้เรื่อง ฉับไว มองการณ์ไกล เชื่อใจได้”</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="สรุปข้อมูลสมาชิก">
+        <div class="stat-card">
+          <span class="stat-value" id="statTotal">150</span>
+          <span class="stat-label">สมาชิกทั้งหมด (คน)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statProvinces">74</span>
+          <span class="stat-label">พื้นที่จังหวัด &amp; กทม.</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statCentral">15</span>
+          <span class="stat-label">หน่วยงานส่วนกลาง</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statRegional">135</span>
+          <span class="stat-label">ภูมิภาค / สสก. / ศูนย์ฯ</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Search & Filter Controls -->
+  <main class="container main-content">
+    <section class="controls-panel" aria-label="ค้นหาและตัวกรองรายชื่อ">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="ค้นหาชื่อ-สกุล, ชื่อเล่น, จังหวัด, กอง/สำนัก, ตำแหน่ง หรือความเชี่ยวชาญ..."
+            aria-label="ค้นหาสมาชิก"
+          />
+          <button id="clearSearchBtn" class="clear-search hidden" type="button" aria-label="ล้างคำค้นหา">✕</button>
+        </div>
+
+        <div class="view-switcher" role="group" aria-label="รูปแบบการแสดงผล">
+          <button class="view-btn active" data-view="cards" type="button">⊞ การ์ด</button>
+          <button class="view-btn" data-view="table" type="button">☰ ตาราง</button>
+          <button class="view-btn" data-view="network" type="button">🗺️ เครือข่ายภาค</button>
+        </div>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-item">
+          <label for="regionFilter">ภูมิภาค / ส่วนกลาง</label>
+          <select id="regionFilter">
+            <option value="">ทุกภูมิภาคและส่วนกลาง</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="unitTypeFilter">ประเภทหน่วยงาน</label>
+          <select id="unitTypeFilter">
+            <option value="">ทุกประเภทหน่วยงาน</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="positionFilter">ตำแหน่ง</label>
+          <select id="positionFilter">
+            <option value="">ทุกตำแหน่ง</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="levelFilter">ระดับ</label>
+          <select id="levelFilter">
+            <option value="">ทุกระดับ</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="provinceFilter">จังหวัด / พื้นที่</label>
+          <select id="provinceFilter">
+            <option value="">ทุกจังหวัด</option>
+          </select>
+        </div>
+
+        <div class="filter-item">
+          <label for="sortSelect">เรียงลำดับ</label>
+          <select id="sortSelect">
+            <option value="id-asc">ตามลำดับประกาศ (1 → 150)</option>
+            <option value="name-asc">ตามชื่อ (ก → ฮ)</option>
+            <option value="province-asc">ตามจังหวัด / ส่วนกลาง</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-chips" aria-label="ตัวกรองด่วน">
+        <button class="chip active" data-quick="all" type="button">ทั้งหมด (150)</button>
+        <button class="chip" data-quick="central" type="button">ส่วนกลาง (15)</button>
+        <button class="chip" data-quick="ssk" type="button">สสก. เขต (5)</button>
+        <button class="chip" data-quick="center" type="button">ศูนย์ส่งเสริมฯ (6)</button>
+        <button class="chip" data-quick="kaset-amphoe" type="button">เกษตรอำเภอ (13)</button>
+        <button class="chip" data-quick="senior" type="button">ชำนาญการพิเศษ (34)</button>
+        <button id="resetAllBtn" class="chip chip-reset hidden" type="button">↺ ล้างตัวกรองทั้งหมด</button>
+      </div>
+
+      <div class="results-bar">
+        <p id="resultsSummary" class="results-summary">กำลังแสดง <strong>150</strong> จาก 150 ท่าน</p>
+        <p id="sheetSyncStatus" class="sync-badge">ข้อมูลตั้งต้นจากประกาศรายชื่อ (150 ท่าน) • พร้อมเชื่อม Google Sheets</p>
+      </div>
+    </section>
+
+    <!-- Dynamic Directory Container -->
+    <section id="directoryContainer" class="directory-section" aria-live="polite"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ทำเนียบรุ่นออนไลน์ “เสือส่งเสริม รุ่นที่ 2”</strong>
+        <p>หลักสูตรเสือส่งเสริม (รู้เรื่อง ฉับไว มองการณ์ไกล เชื่อใจได้) ประจำปีงบประมาณ พ.ศ. 2570</p>
+      </div>
+      <div class="footer-note">
+        <span>หมายเหตุ: คลิกที่การ์ดหรือรายชื่อเพื่อดูนามบัตรดิจิทัล บันทึกผู้ติดต่อ (.vcf) หรือทดสอบเพิ่มข้อมูลส่วนตัว</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Member Detail Modal (Digital Namecard) -->
+  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalMemberName">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="ปิดหน้าต่าง">✕</button>
+
+      <div class="modal-header">
+        <div id="modalAvatar" class="modal-avatar"></div>
+        <div class="modal-title-wrap">
+          <div class="modal-badges">
+            <span id="modalMemberId" class="badge badge-gold"></span>
+            <span id="modalMemberRegion" class="badge badge-green"></span>
+            <span id="modalMemberGroup" class="badge badge-outline hidden"></span>
+          </div>
+          <h2 id="modalMemberName"></h2>
+          <p id="modalMemberNickname" class="modal-nickname hidden"></p>
+          <p id="modalMemberRole" class="modal-role"></p>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="info-grid">
+          <div class="info-box">
+            <span class="info-label">สังกัด / หน่วยงาน</span>
+            <span id="modalOrg" class="info-value"></span>
+          </div>
+          <div class="info-box">
+            <span class="info-label">จังหวัด / พื้นที่</span>
+            <span id="modalProvince" class="info-value"></span>
+          </div>
+          <div class="info-box">
+            <span class="info-label">ประเภทหน่วยงาน</span>
+            <span id="modalUnitType" class="info-value"></span>
+          </div>
+          <div class="info-box">
+            <span class="info-label">ความเชี่ยวชาญ / งานที่รับผิดชอบ</span>
+            <span id="modalExpertise" class="info-value muted">ยังไม่ได้กรอก (รออัปเดตจาก Google Form)</span>
+          </div>
+        </div>
+
+        <div id="modalMottoWrap" class="motto-box hidden">
+          <span class="motto-label">คติประจำใจ</span>
+          <p id="modalMotto" class="motto-text"></p>
+        </div>
+
+        <div class="contact-actions">
+          <a id="modalCallBtn" class="btn btn-primary disabled" href="#" aria-disabled="true">📞 โทรออก (รอข้อมูล)</a>
+          <button id="modalCopyLineBtn" class="btn btn-secondary" type="button" disabled>💬 LINE: รอข้อมูล</button>
+          <button id="modalVcardBtn" class="btn btn-outline" type="button">🪪 บันทึกผู้ติดต่อ (.vcf)</button>
+        </div>
+
+        <!-- Local Preview Edit Panel -->
+        <details id="demoEditDetails" class="demo-edit-panel">
+          <summary>✏️ ทดลองกรอกข้อมูลเพิ่มเติม / รูปถ่าย (บันทึกชั่วคราวบนเบราว์เซอร์นี้)</summary>
+          <form id="demoEditForm" class="demo-edit-form">
+            <div class="form-grid-2">
+              <label>ชื่อเล่น
+                <input type="text" name="nickname" placeholder="เช่น เสือเอก / เอ" />
+              </label>
+              <label>กลุ่มย่อย / สี
+                <input type="text" name="group" placeholder="เช่น กลุ่ม 1 / สีเขียว" />
+              </label>
+              <label>เบอร์โทรศัพท์
+                <input type="tel" name="phone" placeholder="08x-xxx-xxxx" />
+              </label>
+              <label>LINE ID
+                <input type="text" name="lineId" placeholder="เช่น @lineid" />
+              </label>
+              <label>อีเมล
+                <input type="email" name="email" placeholder="name@doae.go.th" />
+              </label>
+              <label>ลิงก์รูปถ่าย (URL)
+                <input type="url" name="photoUrl" placeholder="https://..." />
+              </label>
+            </div>
+            <label>ความเชี่ยวชาญ / ภารกิจหลัก
+              <input type="text" name="expertise" placeholder="เช่น ส่งเสริมไม้ผล, วิสาหกิจชุมชน, Smart Farmer" />
+            </label>
+            <label>คติประจำใจ
+              <input type="text" name="motto" placeholder="คติประจำใจสั้นๆ" />
+            </label>
+            <div class="demo-edit-actions">
+              <button type="submit" class="btn btn-primary btn-sm">💾 บันทึกตัวอย่าง</button>
+              <button id="clearDemoEditBtn" type="button" class="btn btn-outline btn-sm">ล้างข้อมูลตัวอย่างของคนนี้</button>
+            </div>
+          </form>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/members.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
